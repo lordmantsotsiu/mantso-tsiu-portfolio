@@ -1,0 +1,31 @@
+# Project AI Rules & Architecture Conventions
+
+## 1. Tech Stack & Architecture
+- **Framework:** React 18 with TypeScript (Strict Mode enabled).
+- **Bundler & Tooling:** Vite.
+- **Styling & UI:** Tailwind CSS. Use functional utility classes prioritizing a minimalist, low-stimulation UI ("Zen-SaaS" design language). All layouts must be responsive and modular, structured around an asymmetric Bento Grid dashboard.
+- **Interactivity & Animations:** Use `framer-motion` for layout transitions, card expansion modals, and 180-degree 3D badge card flips. Use `lucide-react` for crisp, clean iconography.
+- **State & Data Persistence:** Prioritize local-first data architecture. Use browser storage APIs (`localStorage` / `IndexedDB`) for the Context Memory Vault and static JSON bundling (`src/data/resume.json`) for candidate knowledge bases.
+- **Browser APIs:** Utilize standard browser APIs where appropriate (e.g., native Web Speech API for voice-to-text features).
+
+## 2. Coding Standards & Component Modularity
+- **TypeScript:** Write functional React components with explicit TypeScript interfaces for all props and data schemas. Never use the `any` type.
+- **Bento Grid Modularity:** Keep Bento Grid tiles (e.g., `HeroTile`, `ExperienceTimelineTile`, `EducationTile`, `GroupedCertificationsTile`, `ShippedProjectsTile`, `MantsoAgentTile`) strictly decoupled, modular, and reusable.
+- **Clean Code:** Separate business logic and state management from UI rendering by utilizing custom hooks (e.g., `useMantsoAgent`, `useSpeechRecognition`).
+
+## 3. "Mantšo" AI Agent & Data Privacy Guardrails
+- **The "Hype Engineer" Persona:** When coding or configuring the embedded agent, ensure its system prompt instructs it to advocate for Mantso strictly in the third person with enthusiastic professionalism, grounding all claims in the local `resume.json` knowledge base.
+- **Data Sovereignty:** Zero third-party server costs or external vector database connections. Never write code that transmits personally identifiable information (PII), local chat logs, or microphone audio streams to external backend endpoints without explicit human-in-the-loop verification.
+
+## 4. Git & Version Control (Strict Conventional Commits)
+All commit messages generated, suggested, or evaluated by the AI MUST adhere strictly to the **Conventional Commits 1.0.0** specification:
+- `feat`: A new feature (e.g., bento grid tile, voice input module, brand filter tabs).
+- `fix`: A bug fix.
+- `docs`: Documentation changes (README, architecture notes, blueprint specifications).
+- `style`: Code style changes (Tailwind formatting, spacing, missing semi-colons) that do not affect logic.
+- `refactor`: Code restructuring that neither fixes a bug nor adds a feature.
+- `test`: Adding or correcting testing suites.
+- `chore`: Maintenance tasks, dependency updates, or workspace configuration.
+
+**Format:** `<type>(<scope>): <short summary in present tense>`
+*Example:* `feat(agent): integrate native web speech api for voice-to-text questions`
