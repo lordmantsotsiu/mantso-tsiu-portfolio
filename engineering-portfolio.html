@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jordan Ellis — Engineering Portfolio</title>
+<meta name="description" content="Backend & infrastructure engineering portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:        #EAEAE3;
+    --surface:   #F8F7F4;
+    --ink:       #202329;
+    --ink-soft:  #52565D;
+    --line:      #D7D5CB;
+    --grid-line: rgba(32,35,41,0.05);
+    --accent:    #3E5A78;
+    --tick:      14px;
+    --radius:    6px;
+    --gap:       18px;
+    --font-sans: 'IBM Plex Sans', -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', 'SF Mono', monospace;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font-sans);
+    line-height:1.5;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  img,svg{ display:block; max-width:100%; }
+  a{ color:inherit; }
+  h1,h2,h3,p,dl,dd,dt{ margin:0; }
+  ul{ margin:0; padding:0; list-style:none; }
+
+  :focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .mono{ font-family:var(--font-mono); }
+
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:0.68rem;
+    letter-spacing:0.09em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin:0 0 14px;
+  }
+
+  .page{
+    max-width:1180px;
+    margin:0 auto;
+    padding:40px 28px 64px;
+  }
+
+  /* ---------- title block ---------- */
+  .titleblock{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:12px;
+    padding-bottom:18px;
+    margin-bottom:18px;
+    border-bottom:1px solid var(--line);
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    letter-spacing:0.05em;
+    color:var(--ink-soft);
+    flex-wrap:wrap;
+  }
+  .titleblock strong{ color:var(--ink); font-weight:500; }
+  .tb-sep{ opacity:0.5; margin:0 6px; }
+
+  /* ---------- bento grid ---------- */
+  .bento{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    grid-template-areas:
+      "hero hero status"
+      "hero hero stack"
+      "projA projA contact"
+      "exp metrics contact"
+      "projB projC writing"
+      "footer footer footer";
+    gap:var(--gap);
+  }
+  .cell-hero{grid-area:hero}
+  .cell-status{grid-area:status}
+  .cell-stack{grid-area:stack}
+  .cell-projA{grid-area:projA}
+  .cell-contact{grid-area:contact}
+  .cell-exp{grid-area:exp}
+  .cell-metrics{grid-area:metrics}
+  .cell-projB{grid-area:projB}
+  .cell-projC{grid-area:projC}
+  .cell-writing{grid-area:writing}
+  .cell-footer{grid-area:footer}
+
+  @media (max-width:900px){
+    .bento{
+      grid-template-columns:repeat(2, 1fr);
+      grid-template-areas:
+        "hero hero"
+        "status stack"
+        "projA projA"
+        "contact contact"
+        "exp metrics"
+        "projB projC"
+        "writing writing"
+        "footer footer";
+    }
+  }
+  @media (max-width:600px){
+    .bento{
+      grid-template-columns:1fr;
+      grid-template-areas:
+        "hero"
+        "status"
+        "stack"
+        "projA"
+        "contact"
+        "exp"
+        "metrics"
+        "projB"
+        "projC"
+        "writing"
+        "footer";
+    }
+  }
+
+  /* ---------- cell base + corner ticks (signature detail) ---------- */
+  .cell{
+    position:relative;
+    background:var(--surface);
+    border-radius:var(--radius);
+    padding:28px 30px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .cell::before,
+  .cell::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    background-repeat:no-repeat;
+    background-size:
+      9px 1.5px, 1.5px 9px,
+      9px 1.5px, 1.5px 9px,
+      9px 1.5px, 1.5px 9px,
+      9px 1.5px, 1.5px 9px;
+    background-position:
+      top var(--tick) left var(--tick), top var(--tick) left var(--tick),
+      top var(--tick) right var(--tick), top var(--tick) right var(--tick),
+      bottom var(--tick) right var(--tick), bottom var(--tick) right var(--tick),
+      bottom var(--tick) left var(--tick), bottom var(--tick) left var(--tick);
+  }
+  .cell::before{
+    background-image:
+      linear-gradient(var(--line), var(--line)), linear-gradient(var(--line), var(--line)),
+      linear-gradient(var(--line), var(--line)), linear-gradient(var(--line), var(--line)),
+      linear-gradient(var(--line), var(--line)), linear-gradient(var(--line), var(--line)),
+      linear-gradient(var(--line), var(--line)), linear-gradient(var(--line), var(--line));
+  }
+  .cell::after{
+    opacity:0;
+    transition:opacity .25s ease;
+    background-image:
+      linear-gradient(var(--accent), var(--accent)), linear-gradient(var(--accent), var(--accent)),
+      linear-gradient(var(--accent), var(--accent)), linear-gradient(var(--accent), var(--accent)),
+      linear-gradient(var(--accent), var(--accent)), linear-gradient(var(--accent), var(--accent)),
+      linear-gradient(var(--accent), var(--accent)), linear-gradient(var(--accent), var(--accent));
+  }
+  .cell:hover::after,
+  .cell:focus-within::after{ opacity:1; }
+
+  .cell-hero{ justify-content:center; }
+  .cell-contact{ justify-content:space-between; }
+
+  /* ---------- hero ---------- */
+  .hero-name{
+    font-size:clamp(2rem, 1.2rem + 2.6vw, 2.75rem);
+    font-weight:600;
+    letter-spacing:-0.02em;
+    line-height:1.1;
+  }
+  .hero-role{
+    font-family:var(--font-mono);
+    font-size:0.85rem;
+    color:var(--ink-soft);
+    margin-top:6px;
+  }
+  .hero-line{
+    max-width:46ch;
+    color:var(--ink);
+    font-size:1.02rem;
+    margin-top:16px;
+  }
+  .hero-status{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-top:20px;
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    color:var(--ink-soft);
+  }
+  .hero-actions{ margin-top:22px; }
+
+  .dot{
+    width:7px; height:7px;
+    border-radius:50%;
+    background:var(--accent);
+    flex:none;
+    animation:pulse 3s ease-in-out infinite;
+  }
+  @keyframes pulse{ 0%,100%{opacity:1} 50%{opacity:.35} }
+  @media (prefers-reduced-motion:reduce){
+    .dot{ animation:none; }
+    .cell::after{ transition:none; }
+  }
+
+  .link-quiet{
+    text-decoration:none;
+    border-bottom:1px solid var(--line);
+    padding-bottom:1px;
+    transition:border-color .15s ease;
+  }
+  .link-quiet:hover{ border-color:var(--accent); }
+
+  .link-arrow{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-family:var(--font-mono);
+    font-size:0.82rem;
+    text-decoration:none;
+    color:var(--ink);
+    border-bottom:1px solid var(--line);
+    padding-bottom:2px;
+    width:fit-content;
+    transition:border-color .15s ease, gap .15s ease;
+  }
+  .link-arrow:hover{ border-color:var(--accent); gap:9px; }
+  .link-arrow svg{ width:13px; height:13px; }
+
+  /* ---------- status cell ---------- */
+  .status-head{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-weight:500;
+  }
+  .cell-status p, .cell-status .note{
+    color:var(--ink-soft);
+    font-size:0.88rem;
+  }
+  .note{
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    color:var(--ink-soft);
+    margin-top:auto;
+    padding-top:10px;
+  }
+
+  /* ---------- stack ---------- */
+  .tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .tag{
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    color:var(--ink-soft);
+    border:1px solid var(--line);
+    border-radius:3px;
+    padding:4px 9px;
+  }
+
+  /* ---------- projects ---------- */
+  .proj-title{
+    font-size:1.3rem;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .proj-sub{
+    font-family:var(--font-mono);
+    font-size:0.76rem;
+    color:var(--ink-soft);
+    margin-top:2px;
+  }
+  .proj-desc{
+    font-size:0.92rem;
+    color:var(--ink);
+    max-width:56ch;
+    margin-top:12px;
+  }
+  .proj-metrics{
+    display:flex;
+    flex-wrap:wrap;
+    gap:22px;
+    margin-top:16px;
+    font-family:var(--font-mono);
+  }
+  .proj-metrics .m-val{ font-size:0.95rem; color:var(--ink); }
+  .proj-metrics .m-label{ font-size:0.66rem; color:var(--ink-soft); letter-spacing:0.04em; }
+  .cell-projA .tags{ margin-top:16px; }
+  .cell-projB .proj-desc, .cell-projC .proj-desc{ font-size:0.86rem; margin-top:10px; }
+  .cell-projB .tags, .cell-projC .tags{ margin-top:14px; }
+
+  /* ---------- experience ---------- */
+  .exp-row{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    padding:9px 0;
+    border-top:1px solid var(--line);
+    font-size:0.84rem;
+  }
+  .exp-row:first-of-type{ border-top:none; padding-top:0; }
+  .exp-years{ font-family:var(--font-mono); color:var(--ink-soft); font-size:0.76rem; white-space:nowrap; }
+  .exp-role strong{ font-weight:500; }
+  .exp-role span{ color:var(--ink-soft); }
+
+  /* ---------- metrics ---------- */
+  .metric-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    padding:8px 0;
+    border-top:1px solid var(--line);
+  }
+  .metric-row:first-of-type{ border-top:none; padding-top:0; }
+  .metric-row .m-label{ font-size:0.82rem; color:var(--ink-soft); }
+  .metric-row .m-value{ font-family:var(--font-mono); font-size:0.86rem; }
+
+  /* ---------- writing ---------- */
+  .note-row{
+    padding:9px 0;
+    border-top:1px solid var(--line);
+  }
+  .note-row:first-of-type{ border-top:none; padding-top:0; }
+  .note-date{ font-family:var(--font-mono); font-size:0.68rem; color:var(--ink-soft); }
+  .note-title{ font-size:0.87rem; margin-top:3px; }
+
+  /* ---------- contact ---------- */
+  .contact-line{ font-size:0.9rem; color:var(--ink-soft); max-width:34ch; }
+  .contact-list{ display:flex; flex-direction:column; gap:10px; margin-top:6px; }
+  .contact-item{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    text-decoration:none;
+    font-size:0.9rem;
+    padding:8px 0;
+    border-top:1px solid var(--line);
+  }
+  .contact-item:first-child{ border-top:none; padding-top:0; }
+  .contact-item svg{ width:13px; height:13px; opacity:0.6; transition:opacity .15s ease, transform .15s ease; }
+  .contact-item:hover svg{ opacity:1; transform:translate(1px,-1px); }
+  .contact-tz{ margin-top:auto; padding-top:14px; font-family:var(--font-mono); font-size:0.7rem; color:var(--ink-soft); }
+
+  /* ---------- footer ---------- */
+  .cell-footer{
+    flex-direction:row;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 30px;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .cell-footer p{ font-size:0.76rem; color:var(--ink-soft); font-family:var(--font-mono); }
+
+  @media (max-width:600px){
+    .page{ padding:28px 18px 48px; }
+    .cell{ padding:22px 20px; }
+    .cell-hero{ padding-top:30px; padding-bottom:30px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="titleblock">
+    <span><strong>J. ELLIS</strong><span class="tb-sep">/</span>SYSTEMS &amp; INFRASTRUCTURE</span>
+    <span>REV. 2026.07</span>
+  </header>
+
+  <main class="bento">
+
+    <!-- HERO -->
+    <section class="cell cell-hero" aria-label="Introduction">
+      <p class="eyebrow">Portfolio</p>
+      <h1 class="hero-name">Jordan Ellis</h1>
+      <p class="hero-role mono">Backend &amp; Infrastructure Engineer</p>
+      <p class="hero-line">I build the parts of a system nobody notices — until they'd have noticed if it broke.</p>
+      <p class="hero-status"><span class="dot" aria-hidden="true"></span>Currently reducing payment-path latency at a mid-size fintech</p>
+      <div class="hero-actions">
+        <a class="link-arrow" href="#" aria-label="Download résumé (placeholder link — replace with your file)">
+          Résumé, PDF
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 3h6l4 4v6a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M9 3v4h4"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- STATUS -->
+    <section class="cell cell-status" aria-label="Availability">
+      <p class="eyebrow">Availability</p>
+      <p class="status-head"><span class="dot" aria-hidden="true"></span>System nominal</p>
+      <p>Not actively looking. Open to hearing about staff-level infrastructure roles.</p>
+      <p class="note">Usual reply time — 2 business days</p>
+    </section>
+
+    <!-- STACK -->
+    <section class="cell cell-stack" aria-label="Technical stack">
+      <p class="eyebrow">Stack</p>
+      <div class="tags">
+        <span class="tag">Go</span>
+        <span class="tag">Rust</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">Kafka</span>
+        <span class="tag">Kubernetes</span>
+        <span class="tag">Terraform</span>
+        <span class="tag">gRPC</span>
+        <span class="tag">Redis</span>
+      </div>
+    </section>
+
+    <!-- PROJECT A — flagship -->
+    <article class="cell cell-projA" aria-label="Featured project: Meridian">
+      <p class="eyebrow">Project — flagship</p>
+      <h2 class="proj-title">Meridian</h2>
+      <p class="proj-sub">Horizontally-sharded rate limiter</p>
+      <p class="proj-desc">A shared rate-limiting layer that replaced 14 bespoke, service-local limiters. Consistent-hashing sharding keeps hot keys from bottlenecking any single node.</p>
+      <div class="proj-metrics">
+        <div><div class="m-val">340ms → 22ms</div><div class="m-label">p99 LATENCY</div></div>
+        <div><div class="m-val">40+</div><div class="m-label">SERVICES ADOPTED</div></div>
+        <div><div class="m-val">1.2k</div><div class="m-label">GITHUB STARS</div></div>
+      </div>
+      <div class="tags">
+        <span class="tag">Go</span>
+        <span class="tag">Redis</span>
+        <span class="tag">gRPC</span>
+      </div>
+    </article>
+
+    <!-- CONTACT -->
+    <section class="cell cell-contact" aria-label="Contact">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <p class="contact-line">Best reached by email. I read everything — I reply slower than I'd like to.</p>
+        <div class="contact-list">
+          <a class="contact-item" href="mailto:jordan@example.com">
+            Email
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3.5 11.5v-7l4.5 4 4.5-4v7"/></svg>
+          </a>
+          <a class="contact-item" href="#" aria-label="GitHub profile (placeholder — add your link)">
+            GitHub
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12L12 4M12 4H6M12 4v6"/></svg>
+          </a>
+          <a class="contact-item" href="#" aria-label="LinkedIn profile (placeholder — add your link)">
+            LinkedIn
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12L12 4M12 4H6M12 4v6"/></svg>
+          </a>
+        </div>
+      </div>
+      <p class="contact-tz">Lisbon, WET — UTC+0</p>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="cell cell-exp" aria-label="Experience">
+      <p class="eyebrow">Experience</p>
+      <div class="exp-row">
+        <span class="exp-years mono">2023—now</span>
+        <span class="exp-role"><strong>Sr. Infra Eng.</strong><br><span>Anchorpoint</span></span>
+      </div>
+      <div class="exp-row">
+        <span class="exp-years mono">2020—23</span>
+        <span class="exp-role"><strong>Backend Eng.</strong><br><span>Fieldstone Data</span></span>
+      </div>
+      <div class="exp-row">
+        <span class="exp-years mono">2017—20</span>
+        <span class="exp-role"><strong>Software Eng.</strong><br><span>Loam Systems</span></span>
+      </div>
+    </section>
+
+    <!-- METRICS -->
+    <section class="cell cell-metrics" aria-label="At a glance">
+      <p class="eyebrow">At a glance</p>
+      <div class="metric-row"><span class="m-label">In production</span><span class="m-value">9 yrs</span></div>
+      <div class="metric-row"><span class="m-label">Services maintained</span><span class="m-value">40+</span></div>
+      <div class="metric-row"><span class="m-label">Uptime, trailing 12mo</span><span class="m-value">99.99%</span></div>
+      <div class="metric-row"><span class="m-label">Sev-1s caused</span><span class="m-value">0</span></div>
+    </section>
+
+    <!-- PROJECT B -->
+    <article class="cell cell-projB" aria-label="Project: Waypoint">
+      <p class="eyebrow">Project</p>
+      <h2 class="proj-title">Waypoint</h2>
+      <p class="proj-sub">Internal deploy orchestrator</p>
+      <p class="proj-desc">Cut average deploy time from 45 minutes to under 4 by moving rollout checks out of CI and into a dedicated control loop.</p>
+      <div class="tags">
+        <span class="tag">TypeScript</span>
+        <span class="tag">Kubernetes</span>
+      </div>
+    </article>
+
+    <!-- PROJECT C -->
+    <article class="cell cell-projC" aria-label="Project: Ledger Sync">
+      <p class="eyebrow">Project</p>
+      <h2 class="proj-title">Ledger Sync</h2>
+      <p class="proj-sub">Event-sourced reconciliation service</p>
+      <p class="proj-desc">Processes 2M+ financial events daily against three upstream ledgers with zero data loss over three years in production.</p>
+      <div class="tags">
+        <span class="tag">Rust</span>
+        <span class="tag">Kafka</span>
+      </div>
+    </article>
+
+    <!-- WRITING -->
+    <section class="cell cell-writing" aria-label="Notes">
+      <p class="eyebrow">Notes</p>
+      <div class="note-row">
+        <div class="note-date">2026.03</div>
+        <div class="note-title">Budgeting for failure, not just scale</div>
+      </div>
+      <div class="note-row">
+        <div class="note-date">2025.11</div>
+        <div class="note-title">Why we rewrote our limiter in Rust</div>
+      </div>
+      <div class="note-row">
+        <div class="note-date">2025.06</div>
+        <div class="note-title">The case for boring infrastructure</div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="cell cell-footer">
+      <p>© 2026 Jordan Ellis</p>
+      <p>Built with HTML, CSS, and a lot of hairline borders</p>
+    </footer>
+
+  </main>
+</div>
+</body>
+</html>
