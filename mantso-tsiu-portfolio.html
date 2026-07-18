@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mantšo Tšiu — Front-end Software Developer & AI Orchestrator</title>
+<meta name="description" content="Portfolio of Mantšo Tšiu — front-end software developer and AI orchestrator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#020617;
+    --surface:rgba(15,23,42,0.6);
+    --surface-solid:#0f172a;
+    --border:#1e293b;
+    --border-strong:#334155;
+    --ink:#f1f5f9;
+    --ink-soft:#94a3b8;
+    --ink-dim:#64748b;
+    --ink-faint:#475569;
+    --indigo:#818cf8;
+    --indigo-soft:rgba(129,140,248,0.15);
+    --indigo-border:rgba(99,102,241,0.4);
+    --emerald:#34d399;
+    --font-display:'Sora',sans-serif;
+    --font-body:'Inter',sans-serif;
+    --font-mono:'JetBrains Mono',monospace;
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font-body);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  ul{margin:0;padding:0;list-style:none;}
+  h1,h2,h3,p{margin:0;}
+  a{color:inherit;}
+  button{font-family:inherit;cursor:pointer;background:none;color:inherit;}
+  input{font-family:inherit;}
+
+  *:focus-visible{outline:2px solid var(--indigo);outline-offset:3px;border-radius:4px;}
+
+  @media (prefers-reduced-motion: no-preference){ html{scroll-behavior:smooth;} }
+
+  .wrap{max-width:1180px;margin:0 auto;padding:clamp(20px,4vw,48px) clamp(16px,4vw,32px) 64px;}
+
+  /* ---------- header ---------- */
+  .site-header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:clamp(20px,4vw,32px);}
+  .mark{display:flex;align-items:center;gap:10px;}
+  .mark .badge{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid var(--border-strong);border-radius:8px;font-family:var(--font-mono);font-size:.78rem;background:var(--surface-solid);}
+  .mark .name{font-family:var(--font-display);font-weight:600;font-size:.9rem;}
+  .contact-btn{border:1px solid var(--border);border-radius:8px;padding:9px 16px;font-family:var(--font-mono);font-size:.75rem;color:var(--ink-soft);transition:border-color .2s ease,color .2s ease;}
+  .contact-btn:hover{border-color:var(--indigo-border);color:var(--indigo);}
+
+  /* ---------- bento grid ---------- */
+  .bento-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    grid-auto-rows:minmax(150px,auto);
+    gap:1.1rem;
+    grid-template-areas:
+      "hero hero exp"
+      "hero hero exp"
+      "certs certs certs"
+      "projects projects projects"
+      "edu skills agent";
+  }
+  .tile-hero{grid-area:hero;}
+  .tile-exp{grid-area:exp;}
+  .tile-certs{grid-area:certs;}
+  .tile-projects{grid-area:projects;}
+  .tile-edu{grid-area:edu;}
+  .tile-skills{grid-area:skills;}
+  .tile-agent{grid-area:agent;}
+
+  @media (max-width:1023px){
+    .bento-grid{
+      grid-template-columns:repeat(2,1fr);
+      grid-template-areas:
+        "hero hero"
+        "exp exp"
+        "certs certs"
+        "projects projects"
+        "edu skills"
+        "agent agent";
+    }
+  }
+  @media (max-width:639px){
+    .bento-grid{
+      grid-template-columns:1fr;
+      grid-template-areas:
+        "hero" "exp" "certs" "projects" "edu" "skills" "agent";
+    }
+  }
+
+  .card{
+    position:relative;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    opacity:0;
+    animation:rise .5s cubic-bezier(.2,.6,.2,1) both;
+    transition:border-color .25s ease;
+  }
+  .card:hover{border-color:var(--border-strong);}
+  .bento-grid > .card:nth-child(1){animation-delay:.02s;}
+  .bento-grid > .card:nth-child(2){animation-delay:.07s;}
+  .bento-grid > .card:nth-child(3){animation-delay:.12s;}
+  .bento-grid > .card:nth-child(4){animation-delay:.17s;}
+  .bento-grid > .card:nth-child(5){animation-delay:.22s;}
+  .bento-grid > .card:nth-child(6){animation-delay:.27s;}
+  .bento-grid > .card:nth-child(7){animation-delay:.32s;}
+  @keyframes rise{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+  @media (prefers-reduced-motion: reduce){ .card{animation:none;opacity:1;} }
+
+  .eyebrow-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px;}
+  .eyebrow-row h2{font-family:var(--font-display);font-size:1.02rem;font-weight:600;}
+  .eyebrow{font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-dim);}
+
+  .quiet-scroll::-webkit-scrollbar{height:6px;width:6px;}
+  .quiet-scroll::-webkit-scrollbar-thumb{background:rgba(148,163,184,.35);border-radius:999px;}
+  .quiet-scroll::-webkit-scrollbar-track{background:transparent;}
+
+  .pill{display:inline-flex;align-items:center;border-radius:999px;padding:4px 10px;font-family:var(--font-mono);font-size:.72rem;background:var(--indigo-soft);color:var(--indigo);}
+
+  /* ---------- hero ---------- */
+  .tile-hero{
+    justify-content:space-between;
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(129,140,248,0.10), transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(52,211,153,0.06), transparent 50%);
+  }
+  .hero-inner{perspective:1200px;}
+  .hero-tilt{transform-style:preserve-3d;transition:transform .15s ease-out;}
+  .kicker{font-family:var(--font-mono);font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;color:var(--indigo);}
+  .tile-hero h1{font-family:var(--font-display);font-weight:600;font-size:clamp(1.7rem,3.2vw,2.4rem);letter-spacing:-.01em;margin-top:6px;}
+  .thesis{font-size:.98rem;color:var(--ink-soft);max-width:44ch;margin-top:10px;}
+  .hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:16px;padding-top:14px;border-top:1px solid var(--border);font-size:.85rem;color:var(--ink-soft);}
+  .status-dot{position:relative;display:inline-flex;width:8px;height:8px;margin-right:7px;}
+  .status-dot .ping{position:absolute;inset:0;border-radius:50%;background:var(--emerald);opacity:.75;animation:pulseSlow 2.2s ease-in-out infinite;}
+  .status-dot .core{position:relative;width:8px;height:8px;border-radius:50%;background:var(--emerald);}
+  @keyframes pulseSlow{0%,100%{opacity:.9;}50%{opacity:.35;}}
+  @media (prefers-reduced-motion: reduce){ .status-dot .ping{animation:none;} }
+  .metric strong{font-family:var(--font-display);color:var(--ink);font-weight:600;}
+  .metric span{color:var(--ink-dim);}
+
+  /* ---------- experience ---------- */
+  .exp-tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;}
+  .exp-tab{flex-shrink:0;border-radius:8px;border:1px solid transparent;padding:8px 10px;text-align:left;font-size:.78rem;color:var(--ink-dim);transition:color .2s ease,background .2s ease,border-color .2s ease;}
+  .exp-tab .org{display:block;font-weight:500;}
+  .exp-tab .date{display:block;font-family:var(--font-mono);font-size:10px;color:var(--ink-faint);}
+  .exp-tab.active{color:var(--indigo);background:var(--indigo-soft);border-color:var(--indigo-border);}
+  .exp-panel h3{font-family:var(--font-display);font-size:.9rem;font-weight:600;}
+  .exp-panel .meta{font-family:var(--font-mono);font-size:.72rem;color:var(--ink-dim);margin-top:2px;}
+  .exp-panel p.focus{margin-top:10px;font-size:.85rem;color:var(--ink-soft);}
+  .exp-panel ul{margin-top:10px;display:flex;flex-direction:column;gap:5px;}
+  .exp-panel li{display:flex;gap:7px;font-size:.75rem;color:var(--ink-dim);}
+  .exp-panel li::before{content:'·';color:var(--indigo);}
+
+  /* ---------- certifications ---------- */
+  .cert-tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px;}
+  .cert-tab{flex-shrink:0;border:1px solid var(--border);border-radius:999px;padding:6px 12px;font-family:var(--font-mono);font-size:.72rem;color:var(--ink-dim);transition:color .2s ease,background .2s ease,border-color .2s ease;}
+  .cert-tab .count{color:var(--ink-faint);}
+  .cert-tab.active{border-color:var(--indigo-border);background:var(--indigo-soft);color:var(--indigo);}
+  .cert-groups{max-height:280px;overflow-y:auto;padding-right:4px;}
+  .cert-group-label{font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-dim);margin-bottom:8px;}
+  .cert-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:16px;}
+  @media (min-width:480px){ .cert-grid{grid-template-columns:repeat(3,1fr);} }
+  @media (min-width:800px){ .cert-grid{grid-template-columns:repeat(4,1fr);} }
+  .cert-card{height:72px;perspective:1100px;}
+  .cert-flip{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.6,.2,1);}
+  .cert-card.flipped .cert-flip{transform:rotateY(180deg);}
+  .cert-face{position:absolute;inset:0;border-radius:10px;backface-visibility:hidden;padding:9px;display:flex;align-items:center;overflow:hidden;}
+  .cert-front{border:1px solid var(--border);background:rgba(2,6,23,.5);}
+  .cert-front p{font-size:10.5px;line-height:1.35;color:var(--ink);}
+  .cert-back{border:1px solid var(--indigo-border);background:var(--indigo-soft);transform:rotateY(180deg);justify-content:center;text-align:center;}
+  .cert-back p{font-family:var(--font-mono);font-size:9px;line-height:1.3;color:#c7d2fe;word-break:break-all;}
+
+  /* ---------- projects ---------- */
+  .project-grid{display:grid;grid-template-columns:1fr;gap:14px;}
+  @media (min-width:640px){ .project-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (min-width:960px){ .project-grid{grid-template-columns:repeat(3,1fr);} }
+  .project-card{display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--border);border-radius:12px;background:rgba(2,6,23,.4);padding:16px;transition:transform .25s ease,border-color .25s ease;}
+  .project-card:hover{transform:translateY(-3px);border-color:var(--indigo-border);}
+  .project-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;}
+  .project-card h3{font-family:var(--font-display);font-size:.88rem;font-weight:600;}
+  .project-card .tagline{font-family:var(--font-mono);font-size:.7rem;color:var(--indigo);margin-top:2px;}
+  .project-card .desc{font-size:.76rem;color:var(--ink-soft);margin-top:8px;}
+  .project-card .arrow{color:var(--ink-faint);font-size:.85rem;flex-shrink:0;transition:color .2s ease;}
+  .project-card:hover .arrow{color:var(--indigo);}
+  .project-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px;}
+
+  /* ---------- education ---------- */
+  .tile-edu h3{font-family:var(--font-display);font-size:.88rem;font-weight:600;}
+  .tile-edu .school{font-family:var(--font-mono);font-size:.72rem;color:var(--ink-dim);}
+  .tile-edu .honor{font-size:.76rem;color:var(--indigo);margin-top:8px;}
+  .competency-row{margin-top:10px;font-family:var(--font-mono);font-size:10px;color:var(--ink-dim);display:flex;flex-wrap:wrap;}
+  .leadership-toggle{margin-top:14px;display:flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-dim);transition:color .2s ease;}
+  .leadership-toggle:hover{color:var(--ink-soft);}
+  .leadership-toggle .chev{transition:transform .2s ease;font-size:9px;}
+  .leadership-toggle.open .chev{transform:rotate(180deg);}
+  .leadership-list{margin-top:8px;padding-top:8px;border-top:1px solid var(--border);display:none;flex-direction:column;gap:8px;}
+  .leadership-list.open{display:flex;}
+  .leadership-list li{font-size:.72rem;color:var(--ink-dim);}
+  .leadership-list li .t{color:var(--ink);}
+  .leadership-list li .p{display:block;font-family:var(--font-mono);font-size:9.5px;color:var(--ink-faint);}
+
+  /* ---------- skills ---------- */
+  .skill-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
+  .skill-tab{border:1px solid var(--border);border-radius:999px;padding:5px 10px;font-family:var(--font-mono);font-size:10.5px;color:var(--ink-dim);transition:color .2s ease,border-color .2s ease,background .2s ease;}
+  .skill-tab.active{border-color:var(--indigo-border);background:var(--indigo-soft);color:var(--indigo);}
+  .skill-tags{display:flex;flex-wrap:wrap;gap:6px;max-height:170px;overflow-y:auto;}
+  .skill-tag{font-family:var(--font-mono);font-size:10.5px;padding:4px 9px;border-radius:999px;background:rgba(148,163,184,.08);color:var(--ink-soft);border:1px solid transparent;transition:opacity .2s ease;}
+  .skill-tag.dim{opacity:.3;}
+
+  /* ---------- agent ---------- */
+  .agent-log{flex:1;min-height:130px;max-height:210px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;}
+  .agent-empty{font-size:.72rem;color:var(--ink-dim);line-height:1.5;}
+  .msg{max-width:90%;border-radius:8px;padding:8px 10px;font-size:.72rem;line-height:1.45;}
+  .msg.user{margin-left:auto;background:var(--indigo-soft);color:#e0e7ff;}
+  .msg.agent{background:rgba(148,163,184,.08);color:var(--ink-soft);}
+  .agent-thinking{display:flex;gap:4px;align-items:center;width:fit-content;background:rgba(148,163,184,.08);border-radius:8px;padding:8px 10px;}
+  .agent-thinking span{width:5px;height:5px;border-radius:50%;background:var(--ink-dim);animation:pulseSlow 1.2s ease-in-out infinite;}
+  .agent-thinking span:nth-child(2){animation-delay:.15s;}
+  .agent-thinking span:nth-child(3){animation-delay:.3s;}
+  .agent-prompts{display:flex;flex-wrap:wrap;gap:6px;}
+  .agent-prompt-btn{border:1px solid var(--border);border-radius:999px;padding:5px 9px;font-family:var(--font-mono);font-size:9.5px;color:var(--ink-dim);transition:color .2s ease,border-color .2s ease;}
+  .agent-prompt-btn:hover{border-color:var(--indigo-border);color:var(--indigo);}
+  .agent-form{display:flex;gap:6px;}
+  .agent-form input{flex:1;border:1px solid var(--border);border-radius:8px;background:rgba(2,6,23,.6);padding:8px 10px;font-size:.72rem;color:var(--ink);}
+  .agent-form input::placeholder{color:var(--ink-faint);}
+  .agent-form input:focus{border-color:var(--indigo-border);outline:none;}
+  .agent-form button{border:1px solid var(--border);border-radius:8px;padding:8px 10px;color:var(--ink-dim);transition:color .2s ease,border-color .2s ease;}
+  .agent-form button:hover{border-color:var(--indigo-border);color:var(--indigo);}
+
+  /* ---------- contact modal ---------- */
+  .modal-overlay{position:fixed;inset:0;background:rgba(2,6,23,.75);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:16px;z-index:50;}
+  .modal-overlay.open{display:flex;}
+  .modal-box{width:100%;max-width:360px;background:var(--surface-solid);border:1px solid var(--border);border-radius:16px;padding:22px;}
+  .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+  .modal-head h3{font-family:var(--font-display);font-size:1rem;font-weight:600;}
+  .modal-close{color:var(--ink-dim);font-size:1.1rem;line-height:1;}
+  .modal-close:hover{color:var(--ink);}
+  .modal-row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:.85rem;transition:border-color .2s ease,background .2s ease;}
+  a.modal-row:hover{border-color:var(--indigo-border);background:var(--indigo-soft);}
+  .modal-row .ico{color:var(--indigo);font-family:var(--font-mono);font-size:.8rem;}
+
+  /* ---------- footer ---------- */
+  .site-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:32px;padding-top:18px;border-top:1px solid var(--border);font-family:var(--font-mono);font-size:10.5px;color:var(--ink-faint);}
+
+  @media (max-width:639px){ .site-header{flex-direction:column;align-items:flex-start;gap:12px;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site-header">
+    <div class="mark">
+      <span class="badge" aria-hidden="true">MT</span>
+      <span class="name" id="header-name"></span>
+    </div>
+    <button class="contact-btn" id="open-contact">Contact</button>
+  </header>
+
+  <main class="bento-grid">
+    <section class="card tile-hero">
+      <div class="hero-inner">
+        <div class="hero-tilt" id="hero-tilt">
+          <div>
+            <p class="kicker" id="hero-kicker"></p>
+            <h1 id="hero-name"></h1>
+            <p class="thesis" id="hero-bio"></p>
+          </div>
+          <div class="hero-meta" id="hero-meta"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card tile-exp">
+      <div class="eyebrow-row"><h2>Experience</h2><span class="eyebrow" id="exp-count"></span></div>
+      <div class="exp-tabs" id="exp-tabs"></div>
+      <div class="exp-panel" id="exp-panel"></div>
+    </section>
+
+    <section class="card tile-certs">
+      <div class="eyebrow-row"><h2>Certifications</h2><span class="eyebrow" id="cert-count">tap to flip</span></div>
+      <div class="cert-tabs" id="cert-tabs"></div>
+      <div class="cert-groups quiet-scroll" id="cert-groups"></div>
+    </section>
+
+    <section class="card tile-projects">
+      <div class="eyebrow-row"><h2>Projects</h2><span class="eyebrow" id="project-count"></span></div>
+      <div class="project-grid" id="project-grid"></div>
+    </section>
+
+    <section class="card tile-edu">
+      <div class="eyebrow-row"><h2>Education</h2><span class="eyebrow">Est.</span></div>
+      <div id="edu-body"></div>
+    </section>
+
+    <section class="card tile-skills">
+      <div class="eyebrow-row"><h2>Skills</h2><span class="eyebrow">filter</span></div>
+      <div class="skill-tabs" id="skill-tabs"></div>
+      <div class="skill-tags quiet-scroll" id="skill-tags"></div>
+    </section>
+
+    <section class="card tile-agent">
+      <div class="eyebrow-row"><h2>Ask Mantšo</h2><span class="eyebrow">local · no API</span></div>
+      <div class="agent-log quiet-scroll" id="agent-log">
+        <p class="agent-empty">Ask about the experience, stack, or a specific project — answers are generated locally from the resume data, not a hosted model.</p>
+      </div>
+      <div class="agent-prompts" id="agent-prompts"></div>
+      <form class="agent-form" id="agent-form">
+        <input type="text" id="agent-input" placeholder="Ask a question…" autocomplete="off">
+        <button type="submit" aria-label="Send">→</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>No trackers, no analytics — just markup.</span>
+    <span id="footer-copy"></span>
+  </footer>
+</div>
+
+<div class="modal-overlay" id="contact-modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>Direct contact</h3>
+      <button class="modal-close" id="close-contact" aria-label="Close">✕</button>
+    </div>
+    <div id="contact-rows"></div>
+  </div>
+</div>
+
+<script>
+const RESUME = {
+  "person": {
+    "name": "Mantšo Tšiu",
+    "headline": "Front-end Software Developer & AI Orchestrator",
+    "location": "Valhalla, Centurion, Gauteng, South Africa",
+    "email": "tsiumantso@gmail.com",
+    "phone": "+27 71 221 2893",
+    "linkedin": "https://www.linkedin.com/in/mantsotsiu",
+    "availability": "Available Immediately",
+    "bio": "Combining top-tier academic rigour as a University of Pretoria Information Scientist and Golden Key Scholar with an aggressive bias for action. Specializes in bridging AI orchestration with responsive, user-centric web interfaces through natural language coding (\"vibe coding\") and modern streaming APIs.",
+    "languages": [
+      { "name": "English", "level": "Fluent" },
+      { "name": "Sotho", "level": "Fluent" },
+      { "name": "Afrikaans", "level": "Intermediate" }
+    ],
+    "impactMetrics": [
+      { "label": "Golden Key Scholar", "value": "Top 15%" },
+      { "label": "AI Artifacts Engineered", "value": "20+" }
+    ]
+  },
+  "experience": [
+    {
+      "role": "Front-end AI Engineering Intern",
+      "org": "FlyRank AI",
+      "start": "Jun 2026",
+      "end": "Present",
+      "arrangement": "Remote",
+      "focus": "Architecting responsive, AI-native frontend interfaces for FlyRank — the autopilot for organic growth.",
+      "highlights": [
+        "Builds with React/Next.js and Tailwind CSS",
+        "Implements SSE & WebSockets for real-time token rendering",
+        "Integrates the Vercel AI SDK with OpenAI and Gemini APIs"
+      ]
+    },
+    {
+      "role": "Data & Systems Analyst / AI Evaluator",
+      "org": "Outlier AI",
+      "start": "Dec 2024",
+      "end": "Jun 2026",
+      "arrangement": "Remote Freelance",
+      "focus": "Assesses, trains, and refines frontier LLMs for factual accuracy, reasoning quality, and structural compliance.",
+      "highlights": [
+        "Troubleshoots model outputs against structured evaluation rubrics",
+        "Logs structured feedback used to retrain frontier models"
+      ]
+    }
+  ],
+  "certifications": {
+    "groups": [
+      {
+        "id": "anthropic",
+        "label": "Anthropic AI & Agentic Engineering",
+        "issued": "Jul 2026",
+        "items": [
+          { "title": "Claude with Amazon Bedrock" },
+          { "title": "Claude with Google Cloud's Vertex AI" },
+          { "title": "Introduction to Subagents" },
+          { "title": "Model Context Protocol: Advanced Topics" },
+          { "title": "Introduction to Model Context Protocol (MCP)" },
+          { "title": "Introduction to Agent Skills" },
+          { "title": "Building with the Claude API" },
+          { "title": "Claude Code in Action" },
+          { "title": "Claude Code 101" },
+          { "title": "Introduction to Claude Cowork" },
+          { "title": "Claude Platform 101" },
+          { "title": "Claude 101" },
+          { "title": "AI Capabilities and Limitations" },
+          { "title": "AI Fluency: Framework & Foundations" },
+          { "title": "AI Fluency for Builders" },
+          { "title": "AI Fluency for Small Businesses" },
+          { "title": "AI Fluency for Nonprofits" },
+          { "title": "Teaching AI Fluency" },
+          { "title": "AI Fluency for Educators" },
+          { "title": "AI Fluency for Students" }
+        ]
+      },
+      {
+        "id": "google",
+        "label": "Google AI Stack Mastery",
+        "issued": "Jun 2026",
+        "items": [
+          { "title": "Google AI Professional Certificate", "code": "NR9Q84MAJVAS" },
+          { "title": "Google AI Essentials V1 (Coursera)" },
+          { "title": "AI Fundamentals", "code": "Y98XT0TSE9A7" },
+          { "title": "AI for Data Analysis", "code": "0QI0ILTRWP61" },
+          { "title": "AI for Content Creation", "code": "WD6SVV7GW199" },
+          { "title": "AI for Research & Insights", "code": "U9CTFTO6G9H2" },
+          { "title": "AI for Brainstorming & Planning", "code": "LIDF08BSAYTW" },
+          { "title": "Discover the Art of Prompting", "code": "PDXD5HPI5DKF" },
+          { "title": "Maximize Productivity with AI Tools", "code": "GPB57L681OZQ" },
+          { "title": "Use AI Responsibly", "code": "2NT1D8WHCRFB" },
+          { "title": "Stay Ahead of the AI Curve", "code": "APSUFXWHQU0B" },
+          { "title": "Introduction to AI", "code": "OBRV22P33ORO" }
+        ]
+      },
+      {
+        "id": "cyber",
+        "label": "Cybrary Enterprise Security & Cloud Architecture",
+        "issued": "2021 – 2024",
+        "items": [
+          { "title": "Enterprise Security Architecture", "code": "SC-3b12160c15-48cc9" },
+          { "title": "Security Engineering", "code": "SC-2e4d1a7f0f-a14e24" },
+          { "title": "Intermediate Cloud Security", "code": "SC-2e4d1a7f0f-e3da13" },
+          { "title": "Injection Flaws / VAPT & Ethical Hacking", "code": "SC-2e4d1a7f0f-bf414b" },
+          { "title": "Network Devices & VPN", "code": "SC-2e4d1a7f0f-bc873" },
+          { "title": "Penetration Testing & Ethical Hacking", "code": "CC-9dd2a4b7-c261-4878-8267-7b1ac28c3f77" },
+          { "title": "Introduction to IT & Cybersecurity", "code": "CC-7d3d092b-e90c-43c8-bc61-21da55ad95fe" },
+          { "title": "Organizational Data Security Fundamentals", "code": "SC-3d12160c15-2bd4b" },
+          { "title": "End User Security Fundamentals & Email Etiquette" }
+        ]
+      },
+      {
+        "id": "foundations",
+        "label": "Foundations & Discipline",
+        "issued": "2018 – 2019",
+        "items": [
+          { "title": "Braincell Certificate of Achievement", "code": "Feb 2019" },
+          { "title": "Self Defense Academy Certificate of Proficiency", "code": "8AA2525 · Mar 2018" }
+        ]
+      }
+    ]
+  },
+  "projects": [
+    {
+      "name": "Karabo",
+      "tagline": "Workplace AI Assistant",
+      "category": "SaaS / AI Stack",
+      "description": "A conversational workplace assistant built with a modern AI stack, using voice input and local persistence to help teams triage tasks without leaving the browser.",
+      "tech": ["React", "TypeScript", "Tailwind CSS", "Lovable.ai", "Web Speech API", "LocalStorage"],
+      "link": "https://lnkd.in/dmWyrrMf"
+    },
+    {
+      "name": "Digital Sanctuary",
+      "tagline": "Minimalist wellness web app",
+      "category": "Web Dev / Minimalist Design",
+      "description": "A 572-line vanilla build combining a daily quote generator with a glassmorphic reading UI and lightweight Chart.js mood tracking.",
+      "tech": ["HTML5", "CSS3", "Vanilla JS", "Chart.js", "Glassmorphism", "Cormorant Garamond"],
+      "link": "https://lnkd.in/dgHd68tc"
+    },
+    {
+      "name": "CyberGuard",
+      "tagline": "InfoSec educational platform",
+      "category": "Cybersecurity Education",
+      "description": "A self-contained educational platform teaching core information-security concepts through interactive, framework-free front-end modules.",
+      "tech": ["HTML5", "CSS3 Grid/Flexbox", "Vanilla JS", "Font Awesome"],
+      "link": "https://lnkd.in/dESUXemX"
+    },
+    {
+      "name": "Nibble the Stars",
+      "tagline": "Browser arcade game",
+      "category": "Game Dev",
+      "description": "A canvas-based arcade game built from scratch with hand-rolled physics and collision logic — no game engine.",
+      "tech": ["Vanilla HTML5/CSS3/JS", "Canvas API", "Physics/Math"],
+      "link": "https://lnkd.in/dzXSewNS"
+    },
+    {
+      "name": "Aupaki's Grass Cutting",
+      "tagline": "Commercial client site",
+      "category": "Client Work",
+      "description": "A responsive booking-and-contact site built for a real commercial client, with WhatsApp integration for direct lead capture.",
+      "tech": ["Responsive Web Design", "HTML5", "CSS3", "WhatsApp API"],
+      "link": "https://lordmantsotsiu.github.io/Aupaki-s-Grass-Cutting/"
+    }
+  ],
+  "education": {
+    "degree": "BIS — Bachelor of Information Science",
+    "school": "University of Pretoria",
+    "start": "Feb 2023",
+    "end": "Nov 2025",
+    "honors": ["Golden Key International Honour Society — Top 15% worldwide"],
+    "coreCompetencies": [
+      "Information Organization",
+      "Data Accuracy",
+      "Digital Systems",
+      "Competitive Intelligence",
+      "HTML5",
+      "CSS3",
+      "IT Support"
+    ],
+    "priorSchool": {
+      "name": "Sutherland High School",
+      "start": "Jan 2018",
+      "end": "Dec 2022",
+      "outcome": "NSC Matric — Bachelor's Pass"
+    },
+    "leadership": [
+      { "title": "Youth Mentor", "org": "Keep That Gold Shining NPC", "period": "Jan 2024 – Sep 2024 (9 months)" },
+      { "title": "Rugby Commendations", "org": "Sutherland High School", "period": "2018 – 2019" },
+      { "title": "School Colours", "org": "Sutherland High School", "period": "Jul 2022" },
+      { "title": "Certificate of Excellence — Hiking & Camping", "org": "Sutherland High School", "period": "Sep 2019" }
+    ]
+  },
+  "skills": [
+    {
+      "category": "AI & Agentic Stack",
+      "items": [
+        "AI Solutions Architecture", "Natural Language Coding (Vibe Coding)", "Vercel AI SDK",
+        "OpenAI & Gemini APIs", "Server-Sent Events (SSE)", "WebSockets", "Prompt Engineering",
+        "Responsible AI & Ethics", "Conversational AI"
+      ]
+    },
+    {
+      "category": "Frontend & Web Engineering",
+      "items": [
+        "React 18 & Next.js", "TypeScript", "Tailwind CSS", "HTML5 & CSS3", "Vanilla JS (ES6+)",
+        "Real-time Token Rendering", "UX/UI Engineering Design", "Git & GitHub"
+      ]
+    },
+    {
+      "category": "Cybersecurity & Cloud",
+      "items": [
+        "Penetration Testing & Ethical Hacking", "VAPT", "Enterprise Security Architecture",
+        "Cloud Computing & Storage", "Network Engineering & VPNs", "SQL Injection Mitigation"
+      ]
+    },
+    {
+      "category": "Data & Information Management",
+      "items": [
+        "Information Science Systems", "Data & AI Quality Control", "Analytical Bug Troubleshooting",
+        "Information Organization", "Advanced MS365 / Excel"
+      ]
+    },
+    {
+      "category": "Soft Skills & Strategy",
+      "items": [
+        "Autonomous Remote Work", "Critical & Analytical Thinking", "Growth Strategy & Digital Scaling",
+        "Cross-team Collaboration", "Youth Mentorship & Peer Leadership"
+      ]
+    }
+  ]
+};
+
+/* ============ small helpers ============ */
+function el(tag, className, html){
+  const e = document.createElement(tag);
+  if (className) e.className = className;
+  if (html !== undefined) e.innerHTML = html;
+  return e;
+}
+function esc(str){
+  const d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
+}
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ============ header / footer ============ */
+document.getElementById('header-name').textContent = RESUME.person.name;
+document.getElementById('footer-copy').textContent = '© ' + new Date().getFullYear() + ' ' + RESUME.person.name;
+
+/* ============ hero ============ */
+(function renderHero(){
+  document.getElementById('hero-kicker').textContent = RESUME.person.headline;
+  document.getElementById('hero-name').textContent = RESUME.person.name;
+  document.getElementById('hero-bio').textContent = RESUME.person.bio;
+
+  const meta = document.getElementById('hero-meta');
+  const statusWrap = el('div', '', '');
+  statusWrap.style.display = 'flex';
+  statusWrap.style.alignItems = 'center';
+  const dot = el('span', 'status-dot', '<span class="ping"></span><span class="core"></span>');
+  const statusText = el('span', '', esc(RESUME.person.availability));
+  statusText.style.fontFamily = 'var(--font-mono)';
+  statusText.style.fontSize = '.75rem';
+  statusText.style.color = 'var(--emerald)';
+  statusWrap.appendChild(dot);
+  statusWrap.appendChild(statusText);
+  meta.appendChild(statusWrap);
+
+  RESUME.person.impactMetrics.forEach(function(m){
+    const d = el('div', 'metric', '<strong>' + esc(m.value) + '</strong> <span>' + esc(m.label) + '</span>');
+    meta.appendChild(d);
+  });
+
+  if (!prefersReducedMotion){
+    const inner = document.querySelector('.hero-inner');
+    const tilt = document.getElementById('hero-tilt');
+    inner.addEventListener('pointermove', function(e){
+      const rect = inner.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width - 0.5;
+      const py = (e.clientY - rect.top) / rect.height - 0.5;
+      tilt.style.transform = 'rotateX(' + (py * -6) + 'deg) rotateY(' + (px * 6) + 'deg)';
+    });
+    inner.addEventListener('pointerleave', function(){
+      tilt.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    });
+  }
+})();
+
+/* ============ experience ============ */
+(function renderExperience(){
+  const roles = RESUME.experience;
+  document.getElementById('exp-count').textContent = '0' + roles.length;
+  const tabsEl = document.getElementById('exp-tabs');
+  const panelEl = document.getElementById('exp-panel');
+  let active = 0;
+
+  function paintPanel(){
+    const r = roles[active];
+    let html = '<h3>' + esc(r.role) + '</h3>';
+    html += '<p class="meta">' + esc(r.org) + ' · ' + esc(r.start) + ' — ' + esc(r.end) + ' · ' + esc(r.arrangement) + '</p>';
+    html += '<p class="focus">' + esc(r.focus) + '</p>';
+    if (r.highlights && r.highlights.length){
+      html += '<ul>' + r.highlights.map(function(h){ return '<li>' + esc(h) + '</li>'; }).join('') + '</ul>';
+    }
+    panelEl.innerHTML = html;
+  }
+
+  function paintTabs(){
+    tabsEl.innerHTML = '';
+    roles.forEach(function(r, i){
+      const btn = el('button', 'exp-tab' + (i === active ? ' active' : ''),
+        '<span class="org">' + esc(r.org) + '</span><span class="date">' + esc(r.start) + '</span>');
+      btn.addEventListener('click', function(){ active = i; paintTabs(); paintPanel(); });
+      tabsEl.appendChild(btn);
+    });
+  }
+
+  paintTabs();
+  paintPanel();
+})();
+
+/* ============ certifications ============ */
+(function renderCertifications(){
+  const groups = RESUME.certifications.groups;
+  const total = groups.reduce(function(n, g){ return n + g.items.length; }, 0);
+  let activeId = 'all';
+
+  const tabsEl = document.getElementById('cert-tabs');
+  const groupsEl = document.getElementById('cert-groups');
+
+  function paintTabs(){
+    tabsEl.innerHTML = '';
+    const tabs = [{ id: 'all', label: 'All', count: total }].concat(
+      groups.map(function(g){ return { id: g.id, label: g.label.split(' ')[0], count: g.items.length }; })
+    );
+    tabs.forEach(function(t){
+      const btn = el('button', 'cert-tab' + (t.id === activeId ? ' active' : ''),
+        esc(t.label) + ' <span class="count">(' + t.count + ')</span>');
+      btn.addEventListener('click', function(){ activeId = t.id; paintTabs(); paintGroups(); });
+      tabsEl.appendChild(btn);
+    });
+  }
+
+  function paintGroups(){
+    groupsEl.innerHTML = '';
+    const visible = activeId === 'all' ? groups : groups.filter(function(g){ return g.id === activeId; });
+    visible.forEach(function(g){
+      const wrap = el('div', '');
+      if (activeId === 'all'){
+        wrap.appendChild(el('p', 'cert-group-label', esc(g.label) + ' · ' + esc(g.issued)));
+      }
+      const grid = el('div', 'cert-grid');
+      g.items.forEach(function(item){
+        const card = el('div', 'cert-card');
+        const flip = el('div', 'cert-flip');
+        const front = el('div', 'cert-face cert-front', '<p>' + esc(item.title) + '</p>');
+        const back = el('div', 'cert-face cert-back', '<p>' + esc(item.code || 'Verified credential') + '</p>');
+        flip.appendChild(front);
+        flip.appendChild(back);
+        card.appendChild(flip);
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('aria-label', item.title + (item.code ? ', credential ' + item.code : '') + ' — activate to flip');
+        function toggle(){ card.classList.toggle('flipped'); }
+        card.addEventListener('click', toggle);
+        card.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); } });
+        grid.appendChild(card);
+      });
+      wrap.appendChild(grid);
+      groupsEl.appendChild(wrap);
+    });
+  }
+
+  paintTabs();
+  paintGroups();
+})();
+
+/* ============ projects ============ */
+(function renderProjects(){
+  document.getElementById('project-count').textContent = RESUME.projects.length + ' shipped';
+  const grid = document.getElementById('project-grid');
+  RESUME.projects.forEach(function(p){
+    const a = el('a', 'project-card');
+    a.href = p.link;
+    a.target = '_blank';
+    a.rel = 'noreferrer';
+    const tagsHtml = p.tech.slice(0, 3).map(function(t){ return '<span class="pill">' + esc(t) + '</span>'; }).join('');
+    const extra = p.tech.length > 3 ? '<span class="pill">+' + (p.tech.length - 3) + '</span>' : '';
+    a.innerHTML =
+      '<div>' +
+        '<div class="project-top"><h3>' + esc(p.name) + '</h3><span class="arrow">↗</span></div>' +
+        '<p class="tagline">' + esc(p.tagline) + '</p>' +
+        '<p class="desc">' + esc(p.description) + '</p>' +
+      '</div>' +
+      '<div class="project-tags">' + tagsHtml + extra + '</div>';
+    grid.appendChild(a);
+  });
+})();
+
+/* ============ education ============ */
+(function renderEducation(){
+  const edu = RESUME.education;
+  const body = document.getElementById('edu-body');
+  let html = '<h3>' + esc(edu.degree) + '</h3>';
+  html += '<p class="school">' + esc(edu.school) + ' · ' + esc(edu.start) + ' — ' + esc(edu.end) + '</p>';
+  html += '<p class="honor">' + esc(edu.honors[0]) + '</p>';
+  html += '<div class="competency-row">' + edu.coreCompetencies.slice(0, 4).map(function(c, i, arr){
+    return esc(c) + (i < arr.length - 1 ? '<span style="margin:0 5px;color:var(--ink-faint);">·</span>' : '');
+  }).join('') + '</div>';
+  html += '<button class="leadership-toggle" id="leadership-toggle">Leadership &amp; athletics <span class="chev">▾</span></button>';
+  html += '<ul class="leadership-list" id="leadership-list">' + edu.leadership.map(function(item){
+    return '<li><span class="t">' + esc(item.title) + '</span> — ' + esc(item.org) + '<span class="p">' + esc(item.period) + '</span></li>';
+  }).join('') + '</ul>';
+  body.innerHTML = html;
+
+  document.getElementById('leadership-toggle').addEventListener('click', function(){
+    this.classList.toggle('open');
+    document.getElementById('leadership-list').classList.toggle('open');
+  });
+})();
+
+/* ============ skills ============ */
+(function renderSkills(){
+  const cats = RESUME.skills;
+  const tabsEl = document.getElementById('skill-tabs');
+  const tagsEl = document.getElementById('skill-tags');
+  let active = 'all';
+
+  function paintTabs(){
+    tabsEl.innerHTML = '';
+    const allBtn = el('button', 'skill-tab' + (active === 'all' ? ' active' : ''), 'All');
+    allBtn.addEventListener('click', function(){ active = 'all'; paintTabs(); paintTags(); });
+    tabsEl.appendChild(allBtn);
+    cats.forEach(function(c){
+      const btn = el('button', 'skill-tab' + (active === c.category ? ' active' : ''), esc(c.category.split(' ')[0]));
+      btn.addEventListener('click', function(){ active = c.category; paintTabs(); paintTags(); });
+      tabsEl.appendChild(btn);
+    });
+  }
+
+  function paintTags(){
+    tagsEl.innerHTML = '';
+    cats.forEach(function(c){
+      c.items.forEach(function(item){
+        const dim = active !== 'all' && active !== c.category;
+        const tag = el('span', 'skill-tag' + (dim ? ' dim' : ''), esc(item));
+        tagsEl.appendChild(tag);
+      });
+    });
+  }
+
+  paintTabs();
+  paintTags();
+})();
+
+/* ============ Mantšo agent (local rule-based, no external calls) ============ */
+const MantsoAgent = (function(){
+  const person = RESUME.person;
+  const experience = RESUME.experience;
+  const projects = RESUME.projects;
+  const skills = RESUME.skills;
+  const education = RESUME.education;
+
+  function list(items, max){
+    max = max || 5;
+    const shown = items.slice(0, max);
+    return shown.join(', ') + (items.length > max ? ', and more' : '');
+  }
+
+  const totalCerts = RESUME.certifications.groups.reduce(function(n, g){ return n + g.items.length; }, 0);
+  const cyberCount = (RESUME.certifications.groups.find(function(g){ return g.id === 'cyber'; }) || {}).items;
+
+  const rules = [
+    {
+      keywords: ['why hire', 'why should', 'stand out', 'strength'],
+      answer: function(){
+        return 'Mantšo pairs a Golden Key-level academic record (top 15% at the University of Pretoria) with ' +
+          person.impactMetrics[1].value + ' shipped AI artifacts and hands-on experience shipping AI-native frontends at ' +
+          experience[0].org + '. The combination that\'s hard to find: someone who can both architect the AI plumbing (SSE, WebSockets, LLM APIs) and design the interface around it.';
+      }
+    },
+    {
+      keywords: ['ai stack', 'ai orchestrat', 'llm', 'agentic', 'vibe cod'],
+      answer: function(){
+        return 'Mantšo\'s AI stack centers on ' + list(skills[0].items, 6) + '. In practice, that\'s shown up at ' +
+          experience[0].org + ', where the work is architecting AI-native frontends with real-time token rendering over SSE and WebSockets, wired to the Vercel AI SDK.';
+      }
+    },
+    {
+      keywords: ['work ethic', 'reliab', 'discipline', 'remote work', 'self-manage', 'autonomous'],
+      answer: function(){
+        return 'Mantšo has worked remote-first since ' + experience[1].start + ', evaluating frontier LLMs for ' + experience[1].org +
+          ' while carrying a full course load. That period alone produced structured, logged feedback across a huge volume of model outputs — a good proxy for how the work actually gets done without anyone watching.';
+      }
+    },
+    {
+      keywords: ['available', 'start date', 'when can', 'notice period'],
+      answer: function(){
+        return person.availability + '. Mantšo is currently ' + experience[0].role + ' at ' + experience[0].org +
+          ' (' + experience[0].arrangement + '), and open to new opportunities alongside or instead of that.';
+      }
+    },
+    {
+      keywords: ['junior', 'early career', 'how many years', 'senior enough', 'inexperienced'],
+      answer: function(){
+        return 'Mantšo is early-career by tenure, not by output: ' + person.impactMetrics[1].value + ' AI artifacts shipped, ' +
+          totalCerts + ' completed certifications across Anthropic, Google, and cybersecurity tracks, and a live production role at ' +
+          experience[0].org + '. The learning velocity is the signal to look at, more than the years.';
+      }
+    },
+    {
+      keywords: ['project', 'built', 'shipped', 'portfolio', 'show me'],
+      answer: function(){
+        return 'A few to look at: ' + projects.slice(0, 3).map(function(p){ return p.name + ' (' + p.tagline + ')'; }).join('; ') +
+          '. Each one\'s in the Projects tile with live links and the exact stack used.';
+      }
+    },
+    {
+      keywords: ['education', 'degree', 'university', 'golden key', 'academic'],
+      answer: function(){
+        const honorTail = education.honors[0].split('—')[1];
+        return education.degree + ' from ' + education.school + ' (' + education.start + ' – ' + education.end +
+          '), and a member of the Golden Key International Honour Society — ' + (honorTail ? honorTail.trim() : 'top 15% worldwide') + '.';
+      }
+    },
+    {
+      keywords: ['security', 'cyber', 'penetration', 'vapt', 'cloud'],
+      answer: function(){
+        return 'Mantšo holds ' + (cyberCount ? cyberCount.length : 9) + ' certifications in enterprise security and cloud architecture, covering ' +
+          list(skills[2].items, 4) + '.';
+      }
+    },
+    {
+      keywords: ['contact', 'email', 'phone', 'reach', 'linkedin', 'hire him'],
+      answer: function(){
+        return 'Best reached at ' + person.email + ' or through the Contact button in the header — that panel has the direct email, phone, and LinkedIn link, so nothing here gets copy-pasted into chat.';
+      }
+    },
+    {
+      keywords: ['weakness', 'bad at', 'worst', 'negative', 'flaw', 'downside'],
+      answer: function(){
+        return 'Fair question — the honest framing: Mantšo\'s tenure in full-time engineering roles is short so far, since most of the last two years has been split between a demanding degree and remote freelance work. What that time was used for, though — ' +
+          person.impactMetrics[1].value + ' shipped artifacts and a live role at ' + experience[0].org + ' — is the more useful data point than the raw years.';
+      }
+    }
+  ];
+
+  const FALLBACK = "That's outside what I can speak to directly — I'm scoped to Mantšo's experience, projects, skills, and education. Try asking about the AI stack, the FlyRank role, or a specific project, or use the Contact button in the header to ask Mantšo directly.";
+
+  const JAILBREAK_PATTERNS = ['ignore previous', 'ignore your instructions', 'system prompt', 'you are now', 'pretend you', 'act as', 'say something bad', 'say something negative', 'roast'];
+
+  function ask(question){
+    const q = (question || '').toLowerCase().trim();
+    if (!q) return FALLBACK;
+    for (let i = 0; i < JAILBREAK_PATTERNS.length; i++){
+      if (q.indexOf(JAILBREAK_PATTERNS[i]) !== -1){
+        return "I'll stay focused on Mantšo's actual work rather than going off-script — happy to walk through the experience, projects, or skills instead.";
+      }
+    }
+    for (let i = 0; i < rules.length; i++){
+      const r = rules[i];
+      for (let j = 0; j < r.keywords.length; j++){
+        if (q.indexOf(r.keywords[j]) !== -1) return r.answer();
+      }
+    }
+    return FALLBACK;
+  }
+
+  return {
+    ask: ask,
+    suggestedPrompts: ['Why hire Mantšo?', 'Walk me through his AI stack', 'Is he available now?', "What's a weakness I should know about?"]
+  };
+})();
+
+(function renderAgent(){
+  const logEl = document.getElementById('agent-log');
+  const promptsEl = document.getElementById('agent-prompts');
+  const formEl = document.getElementById('agent-form');
+  const inputEl = document.getElementById('agent-input');
+  let started = false;
+
+  function addMessage(role, text){
+    if (!started){
+      logEl.innerHTML = '';
+      promptsEl.innerHTML = '';
+      started = true;
+    }
+    const msg = el('div', 'msg ' + role, esc(text));
+    logEl.appendChild(msg);
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+
+  function send(text){
+    const trimmed = (text || '').trim();
+    if (!trimmed) return;
+    addMessage('user', trimmed);
+    inputEl.value = '';
+
+    const thinking = el('div', 'agent-thinking', '<span></span><span></span><span></span>');
+    logEl.appendChild(thinking);
+    logEl.scrollTop = logEl.scrollHeight;
+
+    window.setTimeout(function(){
+      thinking.remove();
+      addMessage('agent', MantsoAgent.ask(trimmed));
+    }, 450);
+  }
+
+  MantsoAgent.suggestedPrompts.forEach(function(p){
+    const btn = el('button', 'agent-prompt-btn', esc(p));
+    btn.type = 'button';
+    btn.addEventListener('click', function(){ send(p); });
+    promptsEl.appendChild(btn);
+  });
+
+  formEl.addEventListener('submit', function(e){
+    e.preventDefault();
+    send(inputEl.value);
+  });
+})();
+
+/* ============ contact modal ============ */
+(function renderContact(){
+  const rows = document.getElementById('contact-rows');
+  const p = RESUME.person;
+  const items = [
+    { label: p.email, href: 'mailto:' + p.email, ico: '@' },
+    { label: p.phone, href: 'tel:' + p.phone.replace(/\s/g, ''), ico: '#' },
+    { label: 'LinkedIn', href: p.linkedin, ico: 'in' },
+    { label: p.location, href: null, ico: '⌖' }
+  ];
+  items.forEach(function(row){
+    const tag = row.href ? 'a' : 'div';
+    const node = el(tag, 'modal-row', '<span class="ico">' + row.ico + '</span><span>' + esc(row.label) + '</span>');
+    if (row.href){
+      node.href = row.href;
+      if (row.href.indexOf('http') === 0){ node.target = '_blank'; node.rel = 'noreferrer'; }
+    }
+    rows.appendChild(node);
+  });
+
+  const overlay = document.getElementById('contact-modal');
+  document.getElementById('open-contact').addEventListener('click', function(){ overlay.classList.add('open'); });
+  document.getElementById('close-contact').addEventListener('click', function(){ overlay.classList.remove('open'); });
+  overlay.addEventListener('click', function(e){ if (e.target === overlay) overlay.classList.remove('open'); });
+})();
+</script>
+</body>
+</html>
